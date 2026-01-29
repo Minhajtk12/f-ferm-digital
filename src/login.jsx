@@ -29,19 +29,14 @@ function Login() {
 
       const res = await fetch(url, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
 
       const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.message || "Something went wrong");
-      }
+      if (!res.ok) throw new Error(data.message || "Something went wrong");
 
-      // Login response contains token
       if (data.token) {
         localStorage.setItem("token", data.token);
         navigate("/dashboard");
@@ -58,56 +53,61 @@ function Login() {
 
   return (
     <div style={styles.container}>
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <h2 style={styles.title}>
-          {isRegister ? "Create Account" : "Welcome Back"}
-        </h2>
+      <div style={styles.card}>
+        <h1 style={styles.brand}>F-FERM DIGITAL LAB</h1>
+        <form onSubmit={handleSubmit} style={styles.form}>
+          <h2 style={styles.title}>
+            {isRegister ? "Create Account" : "Welcome Back"}
+          </h2>
 
-        {error && <p style={styles.error}>{error}</p>}
+          {error && <p style={styles.error}>{error}</p>}
 
-        {isRegister && (
+          {isRegister && (
+            <input
+              type="text"
+              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              style={styles.input}
+            />
+          )}
+
           <input
-            type="text"
-            placeholder="Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
             style={styles.input}
           />
-        )}
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={styles.input}
-        />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={styles.input}
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={styles.input}
-        />
+          <button type="submit" style={styles.button} disabled={loading}>
+            {loading ? "Please wait..." : isRegister ? "Register" : "Login"}
+          </button>
 
-        <button type="submit" style={styles.button} disabled={loading}>
-          {loading ? "Please wait..." : isRegister ? "Register" : "Login"}
-        </button>
-
-        <p style={styles.footer}>
-          {isRegister ? "Already have an account?" : "Don’t have an account?"}{" "}
-          <span
-            style={styles.link}
-            onClick={() => setIsRegister(!isRegister)}
-          >
-            {isRegister ? "Login" : "Register"}
-          </span>
-        </p>
-      </form>
+          <p style={styles.footer}>
+            {isRegister
+              ? "Already have an account?"
+              : "Don’t have an account?"}{" "}
+            <span
+              style={styles.link}
+              onClick={() => setIsRegister(!isRegister)}
+            >
+              {isRegister ? "Login" : "Register"}
+            </span>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }
@@ -119,48 +119,72 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     background: "linear-gradient(135deg, #667eea, #764ba2)",
+    fontFamily: "Arial, sans-serif",
   },
-  form: {
-    width: "360px",
-    padding: "32px",
-    background: "#ffffff",
-    borderRadius: "12px",
-    boxShadow: "0 15px 30px rgba(0,0,0,0.15)",
+  card: {
+    width: "400px",
+    padding: "40px",
+    background: "#94bac2",
+    borderRadius: "16px",
+    boxShadow: "0 20px 40px rgba(0,0,0,0.2)",
     textAlign: "center",
   },
-  title: {
-    marginBottom: "16px",
+  brand: {
     fontSize: "24px",
+    fontWeight: "700",
+    marginBottom: "20px",
+    color: "#333",
+    letterSpacing: "1px",
+  },
+  form: {
+    display: "flex",
+    flexDirection: "column",
+  },
+  title: {
+    marginBottom: "20px",
+    fontSize: "22px",
     fontWeight: "600",
+    color: "#444",
   },
   input: {
     width: "100%",
-    padding: "12px",
-    marginBottom: "14px",
-    borderRadius: "6px",
-    border: "1px solid #ddd",
+    padding: "14px",
+    marginBottom: "16px",
+    borderRadius: "8px",
+    border: "1px solid #b18b8b",
+    fontSize: "14px",
+    outline: "none",
+    transition: "all 0.2s",
   },
   button: {
     width: "100%",
-    padding: "12px",
+    padding: "14px",
     background: "#667eea",
-    color: "#fff",
+    color: "#fafdff",
+    fontSize: "16px",
+    fontWeight: "600",
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "8px",
     cursor: "pointer",
+    transition: "0.3s",
+    marginBottom: "12px",
+  },
+  buttonHover: {
+    background: "#556cd6",
   },
   footer: {
-    marginTop: "16px",
     fontSize: "14px",
+    color: "#555",
   },
   link: {
     color: "#667eea",
     cursor: "pointer",
-    fontWeight: "500",
+    fontWeight: "600",
+    marginLeft: "4px",
   },
   error: {
     color: "red",
-    marginBottom: "10px",
+    marginBottom: "12px",
     fontSize: "14px",
   },
 };

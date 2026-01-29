@@ -15,7 +15,6 @@ function Dashboard() {
   const fetchDepartments = async () => {
     try {
       const token = localStorage.getItem("token");
-
       if (!token) {
         navigate("/");
         return;
@@ -23,16 +22,10 @@ function Dashboard() {
 
       const response = await fetch(
         "https://employee-react.onrender.com/emp/departments",
-        {
-          headers: {
-            Authorization: token, // ⚠️ NO "Bearer"
-          },
-        }
+        { headers: { Authorization: token } }
       );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch departments");
-      }
+      if (!response.ok) throw new Error("Failed to fetch departments");
 
       const data = await response.json();
       setDepartments(data);
@@ -46,7 +39,7 @@ function Dashboard() {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h2 style={styles.title}>Department Dashboard</h2>
+        <h1 style={styles.brand}>F-FERM DIGITAL LABS</h1>
         <button
           style={styles.logout}
           onClick={() => {
@@ -58,7 +51,9 @@ function Dashboard() {
         </button>
       </div>
 
-      {loading && <p>Loading departments...</p>}
+      <h2 style={styles.title}>Department Dashboard</h2>
+
+      {loading && <p style={styles.info}>Loading departments...</p>}
       {error && <p style={styles.error}>{error}</p>}
 
       {!loading && !error && (
@@ -91,58 +86,81 @@ function Dashboard() {
 
 const styles = {
   container: {
-    padding: "40px",
-    background: "#f9fafb",
     minHeight: "100vh",
+    padding: "40px",
+    background: "linear-gradient(135deg, #667eea, #764ba2)",
+    fontFamily: "Arial, sans-serif",
+    color: "#fff",
   },
   header: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: "20px",
+    marginBottom: "30px",
+  },
+  brand: {
+    fontSize: "28px",
+    fontWeight: "700",
+    letterSpacing: "1px",
+    textShadow: "2px 2px 8px rgba(0,0,0,0.3)",
   },
   title: {
-    fontSize: "26px",
+    fontSize: "22px",
     fontWeight: "600",
+    marginBottom: "20px",
+    color: "#f3f4f6",
   },
   logout: {
     padding: "10px 16px",
     background: "#ef4444",
     color: "#fff",
+    fontWeight: "600",
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "8px",
     cursor: "pointer",
+    boxShadow: "0 5px 10px rgba(0,0,0,0.2)",
+    transition: "0.3s",
+  },
+  logoutHover: {
+    background: "#dc2626",
   },
   tableWrapper: {
-    background: "#ffffff",
-    borderRadius: "12px",
-    boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
+    background: "rgba(255,255,255,0.15)",
+    backdropFilter: "blur(15px)",
+    WebkitBackdropFilter: "blur(15px)",
+    borderRadius: "16px",
     overflow: "hidden",
+    boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
   },
   table: {
     width: "100%",
     borderCollapse: "collapse",
+    color: "#fff",
   },
   th: {
     padding: "14px",
-    background: "#111827",
-    color: "#ffffff",
-    textAlign: "left",
+    background: "rgba(0,0,0,0.6)",
     fontSize: "14px",
     textTransform: "uppercase",
+    letterSpacing: "0.05em",
+    textAlign: "left",
   },
   tr: {
-    transition: "background 0.2s",
+    transition: "background 0.3s",
   },
   td: {
     padding: "14px",
-    borderBottom: "1px solid #e5e7eb",
+    borderBottom: "1px solid rgba(255,255,255,0.2)",
     fontSize: "14px",
-    color: "#374151",
   },
   error: {
-    color: "red",
-    fontWeight: "500",
+    color: "#ffcccc",
+    fontWeight: "600",
+    marginBottom: "12px",
+  },
+  info: {
+    color: "#e0e7ff",
+    marginBottom: "12px",
   },
 };
 
